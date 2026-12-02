@@ -51,3 +51,15 @@ Since I'm making this project to learn Go, any suggestions, fixes, or improvemen
 5. Open a Pull Request :)
 
 Happy coding!
+## Claude Code Setup
+
+This repo ships a working Claude Code configuration (see `CLAUDE.md` for project context):
+
+| Piece | Where | What it does |
+|---|---|---|
+| Project memory | `CLAUDE.md` | Architecture, request flow, commands, concurrency conventions, known gaps |
+| Skills | `.claude/skills/` | `/add-route` (registers route + scaffolds backend + verifies round-robin), `/add-middleware` (scaffold + chain placement + table-driven test), `/smoke-test` |
+| Subagent | `.claude/agents/concurrency-reviewer.md` | Reviews diffs for races, deadlocks, goroutine leaks; runs `go test -race` |
+| Hooks | `.claude/settings.json` | PostToolUse: `gofmt` + `go vet` after every edit (vet errors fed back to Claude) · PreToolUse: blocks `rm -rf`, force-push, hard reset, `.env` reads, unapproved `go get` · Stop: blocks finishing on a broken build |
+| MCP | `.mcp.json` | GitHub (issues/PRs, needs `GITHUB_PERSONAL_ACCESS_TOKEN`) and Context7 (current Go docs) |
+| E2E test | `.claude/skills/smoke-test/scripts/smoke.sh` | Boots 5 backends + gateway; checks auth, routing, round-robin, and health-check failover |
